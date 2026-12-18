@@ -1,0 +1,237 @@
+@section ControlsSection
+{
+    <div class="control-section">
+
+        @{
+            Html.BeginForm(
+                "DigitalSignature",
+                "Excel",
+                FormMethod.Post,
+                new
+                {
+                    enctype = "multipart/form-data"
+                });
+
+            {
+                <div class="tablediv" style="font-size:14px">
+                    <div class="rowdiv">
+                        Click the button to create and digitally sign an Excel workbook using the .NET Excel (XlsIO) Library.
+                        Please note that a valid certificate is required to digitally sign the generated document.
+                    </div>
+                </div>
+
+                <div style="margin-top:10px; font-weight:bold;">
+                    Signature Settings
+                </div>
+
+                <div style="border:1px solid #b5c7e3; padding:10px;">
+
+                    <div>
+                        <label style="font-weight:bold; margin-right:10px;">
+                            Signature Standard :
+                        </label>
+
+                        <input type="radio"
+                               id="xmlDsig"
+                               name="SignatureStandard"
+                               value="XML-DSig"
+                               checked="checked" />
+
+                        <label for="xmlDsig"
+                               style="font-weight:normal; margin-right:15px;">
+                            XML-DSig
+                        </label>
+
+                        <input type="radio"
+                               id="xades"
+                               name="SignatureStandard"
+                               value="XAdES" />
+
+                        <label for="xades"
+                               style="font-weight:normal;">
+                            XAdES
+                        </label>
+                    </div>
+
+                </div>
+
+
+                <div style="margin-top:15px; font-weight:bold;">
+                    Sign new Excel workbook
+                </div>
+
+                <div style="border:1px solid #b5c7e3; padding:10px;">
+
+                    <div>
+                        Create a new Excel workbook and digitally sign it using the selected signature settings.
+                    </div>
+
+                    <div style="margin-top:10px;">
+                        <input type="submit"
+                               class="e-btn"
+                               name="submit"
+                               value="Create and Sign Excel Workbook"
+                               style="text-transform:capitalize;" />
+                    </div>
+
+                </div>
+
+
+                <div style="margin-top:15px; font-weight:bold;">
+                    Sign existing Excel workbook
+                </div>
+
+                <div style="border:1px solid #b5c7e3; padding:10px;">
+
+                    <div>
+                        <label style="font-weight:normal;">
+                            Source
+                        </label>
+                    </div>
+
+                    <div style="margin-top:5px;">
+                        <input type="file"
+                               name="excelDocument"
+                               accept=".xlsx" />
+                    </div>
+
+
+                    <div style="margin-top:20px;">
+
+                        <div>
+                            <label style="font-weight:normal;">
+                                Certificate
+                            </label>
+                        </div>
+
+                        <div style="margin-top:5px;">
+                            <input type="file"
+                                   name="certificate"
+                                   accept=".pfx" />
+                        </div>
+
+                    </div>
+
+
+                    <div style="margin-top:20px;">
+
+                        <label style="font-weight:normal;
+                                      display:inline-block;
+                                      width:110px;">
+                            Password
+                        </label>
+
+                        <input type="password"
+                               name="password"
+                               style="width:200px;" />
+
+                    </div>
+
+
+                    <div style="margin-top:8px;">
+
+                        <label style="font-weight:normal;
+                                      display:inline-block;
+                                      width:110px;">
+                            Comment
+                        </label>
+
+                        <input type="text"
+                               name="comment"
+                               style="width:200px;" />
+
+                    </div>
+
+
+                    <div style="margin-top:10px;">
+
+                        <input type="submit"
+                               class="e-btn"
+                               name="submit"
+                               value="Sign Excel Workbook"
+                               style="text-transform:capitalize;" />
+
+                    </div>
+
+
+                    @if (ViewBag.Message != null)
+                    {
+                        <div style="margin-top:10px; color:red;">
+                            @ViewBag.Message
+                        </div>
+                    }
+
+                </div>
+
+                Html.EndForm();
+            }
+        }
+
+    </div>
+}
+
+
+@section ActionDescription
+{
+    <div id="action-description" style="margin-top:10px;">
+        This sample demonstrates how to digitally sign an Excel workbook using the .NET Excel Library (XlsIO).
+    </div>
+}
+
+
+@section Description
+{
+    <div>
+        The .NET Excel Library (XlsIO) allows you to secure Excel workbooks by
+        applying digital signatures programmatically to protect content
+        authenticity and integrity.
+
+        <ul>
+            <li>
+                Digitally sign Excel workbooks using X509 certificates such as
+                PFX files with private keys.
+            </li>
+
+            <li>
+                Sign workbooks with XML-DSig or XAdES digital signatures.
+            </li>
+
+            <li>
+                Add, remove, and verify digital signatures programmatically
+                within your document workflows.
+            </li>
+        </ul>
+    </div>
+
+    <div style="margin-top:15px;">
+        More information about Digital Signature can be found in this
+        <a href="https://help.syncfusion.com/document-processing/excel/excel-library/net/security"
+           aria-label="Documentation">
+            Documentation
+        </a>
+        section.
+    </div>
+}
+
+
+@section Meta
+{
+    <meta name="description"
+          content="This example demonstrates how to digitally sign Excel workbooks using the ASP.NET MVC Excel Library (XlsIO)." />
+}
+
+
+@section Title
+{
+    <title>
+        ASP.NET MVC Excel Library - Digital Signature Example - Syncfusion Demos
+    </title>
+}
+
+
+@section Header
+{
+    <h1 class="sb-sample-text">
+        ASP.NET MVC Excel Library - Digital Signature Example
+    </h1>
+}

@@ -1,0 +1,882 @@
+@section ControlsSection{
+    <style>
+        .control-section.ds-shell {
+            --ds-primary: #4f46e5;
+            --ds-primary-hover: #4338ca;
+            --ds-primary-soft: #eef2ff;
+            --ds-bg: #f8fafc;
+            --ds-card: #ffffff;
+            --ds-subtle: #f1f5f9;
+            --ds-border: #e2e8f0;
+            --ds-border-strong: #cbd5e1;
+            --ds-fg: #0f172a;
+            --ds-fg-2: #334155;
+            --ds-muted: #64748b;
+            --ds-danger: #dc2626;
+            --ds-warning: #b45309;
+            font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+            color: var(--ds-fg);
+            max-width: 980px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .control-section.ds-shell * {
+            box-sizing: border-box;
+        }
+
+        .control-section.ds-shell [hidden] {
+            display: none !important;
+        }
+
+        .control-section.ds-shell .ds-intro {
+            color: var(--ds-fg);
+            margin: 0 0 18px;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        .control-section.ds-shell .ds-card {
+            background: var(--ds-card);
+            border: 1px solid var(--ds-border);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .control-section.ds-shell .ds-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--ds-fg);
+            margin: 0 0 4px;
+        }
+
+        .control-section.ds-shell .ds-title-solo {
+            margin-bottom: 14px;
+        }
+
+        .control-section.ds-shell .ds-sub {
+            font-size: 12px;
+            color: var(--ds-muted);
+            margin: 0 0 16px;
+        }
+
+        .control-section.ds-shell .algo-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .control-section.ds-shell .algo-card {
+            position: relative;
+            text-align: left;
+            border: 1.5px solid var(--ds-border-strong);
+            border-radius: 8px;
+            padding: 14px;
+            cursor: pointer;
+            background: var(--ds-card);
+            transition: border-color .15s, box-shadow .15s;
+            font-family: inherit;
+        }
+
+        .control-section.ds-shell .algo-card:hover {
+            border-color: #a5b4fc;
+        }
+
+        .control-section.ds-shell .algo-card.selected {
+            border-color: var(--ds-primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+        }
+
+        .control-section.ds-shell .algo-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--ds-fg);
+        }
+
+        .control-section.ds-shell .radio-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 2px solid var(--ds-border-strong);
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+        }
+
+        .control-section.ds-shell .algo-card.selected .radio-dot {
+            border-color: var(--ds-primary);
+        }
+
+        .control-section.ds-shell .algo-card.selected .radio-dot::after {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--ds-primary);
+        }
+
+        .control-section.ds-shell .algo-tag {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: auto;
+        }
+
+        .control-section.ds-shell .algo-tag.cl {
+            background: var(--ds-subtle);
+            color: var(--ds-muted);
+        }
+
+        .control-section.ds-shell .algo-tag.pq {
+            background: #ede9fe;
+            color: #5b21b6;
+        }
+
+        .control-section.ds-shell .algo-desc {
+            font-size: 12px;
+            color: var(--ds-muted);
+            margin-top: 5px;
+            line-height: 1.4;
+        }
+
+        .control-section.ds-shell .ds-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px 20px;
+        }
+
+        .control-section.ds-shell .ds-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .control-section.ds-shell .ds-field > label:not(.ds-check),
+        .control-section.ds-shell .ds-field > .ds-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--ds-fg-2);
+            margin: 0;
+        }
+
+        .control-section.ds-shell select,
+        .control-section.ds-shell input[type="text"],
+        .control-section.ds-shell input[type="password"] {
+            width: 100%;
+            height: 38px;
+            padding: 0 12px;
+            font-family: inherit;
+            font-size: 13px;
+            color: var(--ds-fg);
+            background: var(--ds-card);
+            border: 1px solid var(--ds-border-strong);
+            border-radius: 6px;
+        }
+
+        .control-section.ds-shell select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 32px;
+        }
+
+        .control-section.ds-shell select:focus,
+        .control-section.ds-shell input[type="text"]:focus,
+        .control-section.ds-shell input[type="password"]:focus {
+            outline: none;
+            border-color: var(--ds-primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+        }
+
+        .control-section.ds-shell .file-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border: 1px dashed var(--ds-border-strong);
+            border-radius: 6px;
+            padding: 0 6px 0 12px;
+            height: 38px;
+            background: var(--ds-bg);
+            min-width: 0;
+        }
+
+        .control-section.ds-shell .filename {
+            font-size: 12px;
+            color: var(--ds-muted);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .control-section.ds-shell .filename.has-file {
+            font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+            color: var(--ds-fg);
+        }
+
+        .control-section.ds-shell .btn-file {
+            display: inline-flex;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 500;
+            border: 1px solid var(--ds-border-strong);
+            background: var(--ds-card);
+            color: var(--ds-fg-2);
+            border-radius: 5px;
+            padding: 4px 10px;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin: 0;
+        }
+
+        .control-section.ds-shell .btn-file:hover {
+            background: var(--ds-subtle);
+        }
+
+        .control-section.ds-shell .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+        }
+
+        .control-section.ds-shell .pwd-box {
+            position: relative;
+        }
+
+        .control-section.ds-shell .pwd-eye {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--ds-muted);
+            cursor: pointer;
+            padding: 2px 4px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .control-section.ds-shell .seg {
+            display: flex;
+            border: 1px solid var(--ds-border-strong);
+            border-radius: 8px;
+            padding: 3px;
+            background: var(--ds-subtle);
+            width: 100%;
+        }
+
+        .control-section.ds-shell .seg button {
+            flex: 1;
+            border: none;
+            background: none;
+            font: inherit;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            color: var(--ds-fg-2);
+        }
+
+        .control-section.ds-shell .seg button.active {
+            background: var(--ds-card);
+            color: var(--ds-primary);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+            font-weight: 600;
+        }
+
+        .control-section.ds-shell .ds-radio-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px 20px;
+            margin-top: 2px;
+        }
+
+        .control-section.ds-shell .ds-radio-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border: 1px solid var(--ds-border-strong);
+            border-radius: 8px;
+            background: var(--ds-card);
+            cursor: pointer;
+            margin: 0;
+            transition: border-color .15s, box-shadow .15s, background-color .15s;
+        }
+
+        .control-section.ds-shell .ds-radio-card:hover {
+            border-color: #a5b4fc;
+        }
+
+        .control-section.ds-shell .ds-radio-card.selected {
+            border-color: var(--ds-primary);
+            background: color-mix(in srgb, var(--ds-primary-soft) 55%, var(--ds-card));
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+        }
+
+        .control-section.ds-shell .ds-radio-card input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--ds-primary);
+            margin: 0;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .control-section.ds-shell .ds-radio-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ds-fg);
+            line-height: 1.35;
+        }
+
+        .control-section.ds-shell hr.sep {
+            border: none;
+            border-top: 1px solid var(--ds-border);
+            margin: 18px 0;
+        }
+
+        .control-section.ds-shell label.ds-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 400;
+            line-height: 1.4;
+            color: var(--ds-fg-2);
+            cursor: pointer;
+            width: fit-content;
+            margin: 0;
+        }
+
+        .control-section.ds-shell label.ds-check.disabled {
+            color: var(--ds-muted);
+            cursor: not-allowed;
+        }
+
+        .control-section.ds-shell label.ds-check input[type="checkbox"] {
+            width: 15px;
+            height: 15px;
+            accent-color: var(--ds-primary);
+            margin: 0;
+            padding: 0;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .control-section.ds-shell label.ds-check.disabled input[type="checkbox"] {
+            cursor: not-allowed;
+        }
+
+        .control-section.ds-shell label.ds-check > span {
+            line-height: 1.4;
+        }
+
+        .control-section.ds-shell .helper-text {
+            margin: 0;
+            font-size: 11px;
+            color: var(--ds-muted);
+        }
+
+        .control-section.ds-shell .helper-warning {
+            margin: 0;
+            font-size: 11px;
+            color: var(--ds-warning);
+        }
+
+        .control-section.ds-shell .alert-error {
+            padding: 10px 12px;
+            border: 1px solid color-mix(in srgb, var(--ds-danger) 40%, transparent);
+            border-radius: 6px;
+            background: color-mix(in srgb, var(--ds-danger) 10%, transparent);
+            font-size: 12px;
+            color: var(--ds-danger);
+            margin-bottom: 16px;
+        }
+
+        .control-section.ds-shell .alert-error p {
+            margin: 0;
+        }
+
+        .control-section.ds-shell .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px solid var(--ds-border);
+        }
+
+        .control-section.ds-shell .btn-primary,
+        .control-section.ds-shell .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            height: 38px;
+            padding: 0 18px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .control-section.ds-shell .btn-primary {
+            background: var(--ds-primary);
+            color: #ffffff;
+            border: 1px solid var(--ds-primary);
+        }
+
+        .control-section.ds-shell .btn-primary:hover {
+            background: var(--ds-primary-hover);
+        }
+
+        .control-section.ds-shell .btn-ghost {
+            background: var(--ds-card);
+            color: var(--ds-fg-2);
+            border: 1px solid var(--ds-border-strong);
+        }
+
+        .control-section.ds-shell .btn-ghost:hover {
+            background: var(--ds-subtle);
+        }
+
+        @@media (min-width: 768px) {
+            .control-section.ds-shell .algo-grid,
+            .control-section.ds-shell .ds-grid,
+            .control-section.ds-shell .ds-radio-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+    </style>
+
+    <div class="control-section ds-shell">
+        @using (Html.BeginForm("digitalsignature", "pdf", FormMethod.Post, new { enctype = "multipart/form-data", id = "digitalSign", @onsubmit = "return appendHashToAction(this);" }))
+        {
+            <input type="hidden" id="sigAlgorithmInput" name="sigAlgorithm" value="Auto" />
+            <input type="hidden" id="sigTypeInput" name="RadioButtonList2" value="Standard" />
+
+            <p class="ds-intro">
+                Click the button to view a PDF document generated by Essential PDF. Please note that ML-DSA is not supported by Adobe Reader; to view such documents, use Foxit Reader or another compatible PDF viewer.
+            </p>
+
+            <div id="errorlabel">
+                @if (ViewData["lab"] != null)
+                {
+                    <div class="alert-error" role="alert">
+                        <p>@ViewData["lab"]</p>
+                    </div>
+                }
+            </div>
+
+            <div id="clientErrorBox" class="alert-error" role="alert" hidden>
+                <p id="clientErrorText"></p>
+            </div>
+
+            <!-- Step 1: Choose PDF Document -->
+            <div class="ds-card">
+                <p class="ds-title ds-title-solo">1. Choose PDF Document</p>
+                <div class="ds-field" style="max-width:460px;">
+                    <label for="fileUploadPDFDoc">Source PDF</label>
+                    <div class="file-box">
+                        <span id="fileNameBoxPDFDoc" class="filename has-file">PDF Succinctly.pdf</span>
+                        <input id="fileUploadPDFDoc" type="file" name="pdfdocument" accept=".pdf,application/pdf" class="visually-hidden" />
+                        <label for="fileUploadPDFDoc" class="btn-file">Choose file</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Signature Algorithm -->
+            <div class="ds-card">
+                <p class="ds-title ds-title-solo">2. Signature Algorithm</p>
+                <div class="algo-grid" id="algoFamilyGrid">
+                    <button type="button" class="algo-card selected" data-family="classic">
+                        <div class="algo-head">
+                            <span class="radio-dot"></span>
+                            <span>Classical</span>
+                            <span class="algo-tag cl">RSA / ECDSA</span>
+                        </div>
+                        <div class="algo-desc">A conventional signature that uses a PFX certificate.</div>
+                    </button>
+                    <button type="button" class="algo-card" data-family="mldsa">
+                        <div class="algo-head">
+                            <span class="radio-dot"></span>
+                            <span>ML-DSA</span>
+                            <span class="algo-tag pq">POST-QUANTUM</span>
+                        </div>
+                        <div class="algo-desc">A lattice-based signature, standardized by NIST in FIPS 204.</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: Signature Settings -->
+            <div class="ds-card">
+                <p class="ds-title ds-title-solo">3. Signature Settings</p>
+
+                <!-- Classical Settings -->
+                <div class="ds-grid" id="classicSettingsGrid">
+                    <div class="ds-field" id="certField">
+                        <label for="fileUploadCertificate">Certificate (.pfx)</label>
+                        <div class="file-box">
+                            <span id="fileNameBoxCertificate" class="filename has-file">PDF.pfx</span>
+                            <input id="fileUploadCertificate" type="file" name="certificate" accept=".pfx,.p12,application/x-pkcs12" class="visually-hidden" />
+                            <label for="fileUploadCertificate" class="btn-file">Choose file</label>
+                        </div>
+                    </div>
+
+                    <div class="ds-field" id="pwdField">
+                        <label for="password">Password</label>
+                        <div class="pwd-box">
+                            <input type="password" id="password" name="password" value="password123" placeholder="Password for the uploaded certificate" />
+                            <button type="button" id="btnTogglePwd" class="pwd-eye" hidden>Show</button>
+                        </div>
+                    </div>
+
+                    <div class="ds-field" id="digestField">
+                        <label for="digestSelect">Digest Algorithm</label>
+                        <select id="digestSelect" name="digestAlgorithm"></select>
+                    </div>
+                </div>
+
+                <!-- ML-DSA Options -->
+                <div id="mldsaSection" hidden>
+                    <div class="ds-field" style="gap: 10px;">
+                        <span class="ds-label">ML-DSA Option</span>
+                        <div class="ds-radio-grid" id="mldsaModeGroup">
+                            <label class="ds-radio-card selected">
+                                <input type="radio" name="mldsaOption" value="MLDsa65" checked />
+                                <span class="ds-radio-title">ML-DSA</span>
+                            </label>
+                            <label class="ds-radio-card">
+                                <input type="radio" name="mldsaOption" value="MLDsa44EcdsaP256Sha256" />
+                                <span class="ds-radio-title">Composite ML-DSA</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="sep" />
+
+                <!-- Common Metadata & Lock -->
+                <div class="ds-grid">
+                    <div class="ds-field">
+                        <label for="cryptoSelect">Cryptographic Standard</label>
+                        <select id="cryptoSelect" name="Cryptographic">
+                            <option value="CMS" selected>CMS</option>
+                            <option value="CAdES">CAdES</option>
+                        </select>
+                    </div>
+
+                    <div class="ds-field">
+                        <span class="ds-label">Signature Type</span>
+                        <div class="seg" id="sigTypeSeg">
+                            <button type="button" class="active" data-type="Standard">Standard</button>
+                            <button type="button" data-type="Author">Certified</button>
+                        </div>
+                    </div>
+
+                    <div class="ds-field">
+                        <label for="Reason">Reason</label>
+                        <input type="text" id="Reason" name="Reason" placeholder="Signed by syncfusion" />
+                    </div>
+
+                    <div class="ds-field">
+                        <label for="Contact">Contact</label>
+                        <input type="text" id="Contact" name="Contact" placeholder="e.g. john@example.com" />
+                    </div>
+
+                    <div class="ds-field">
+                        <label for="Location">Location</label>
+                        <input type="text" id="Location" name="Location" placeholder="e.g. London, UK" />
+                    </div>
+
+                    <div class="ds-field" style="justify-content:flex-end; padding-bottom:8px;">
+                        <label id="lockToggleLabel" class="ds-check" for="existLockToggle">
+                            <input id="existLockToggle" type="checkbox" name="lockSignature" value="true" />
+                            <span>Lock signature <span class="helper-text">(make the signature field read-only after signing)</span></span>
+                        </label>
+                        <p id="authorLockNote" class="helper-warning" hidden>
+                            Lock cannot be combined with a Certified signature.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <button type="submit" name="submit" value="Sign PDF" id="submit" class="btn-primary">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>
+                        <span>Sign PDF document</span>
+                    </button>
+                    <button type="button" id="resetBtn" class="btn-ghost">Reset</button>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@section Scripts {
+    <script>
+        (function () {
+            var DIGEST_LABELS = {
+                SHA1: 'SHA-1',
+                SHA256: 'SHA-256',
+                SHA384: 'SHA-384',
+                SHA512: 'SHA-512',
+                RIPEMD160: 'RIPEMD-160',
+                SHAKE128: 'SHAKE128',
+                SHAKE256: 'SHAKE256'
+            };
+
+            var ALGO_RULES = {
+                Auto: { digests: ['SHA1', 'SHA256', 'SHA384', 'SHA512', 'RIPEMD160'], defaultDigest: 'SHA256' },
+                MLDsa44: { digests: ['SHA256', 'SHA384', 'SHA512', 'SHAKE128', 'SHAKE256'], defaultDigest: 'SHA256' },
+                MLDsa65: { digests: ['SHA384', 'SHA512', 'SHAKE256'], defaultDigest: 'SHA384' },
+                MLDsa87: { digests: ['SHA512', 'SHAKE256'], defaultDigest: 'SHA512' },
+                MLDsa44EcdsaP256Sha256: { digests: ['SHA256'], defaultDigest: 'SHA256' }
+            };
+
+            var family = 'classic';
+            var mldsaSelectedAlgo = 'MLDsa65';
+            var sigAlgorithmInput = document.getElementById('sigAlgorithmInput');
+            var sigTypeInput = document.getElementById('sigTypeInput');
+
+            var classicSettingsGrid = document.getElementById('classicSettingsGrid');
+            var mldsaSection = document.getElementById('mldsaSection');
+            var mldsaRadios = document.querySelectorAll('input[name="mldsaOption"]');
+
+            var digestSelect = document.getElementById('digestSelect');
+
+            var certInput = document.getElementById('fileUploadCertificate');
+            var certNameBox = document.getElementById('fileNameBoxCertificate');
+            var pdfInput = document.getElementById('fileUploadPDFDoc');
+            var pdfNameBox = document.getElementById('fileNameBoxPDFDoc');
+            var pwdInput = document.getElementById('password');
+            var pwdToggle = document.getElementById('btnTogglePwd');
+            var cryptoSelect = document.getElementById('cryptoSelect');
+            var lockToggle = document.getElementById('existLockToggle');
+            var lockToggleLabel = document.getElementById('lockToggleLabel');
+            var authorLockNote = document.getElementById('authorLockNote');
+            var clientErrorBox = document.getElementById('clientErrorBox');
+            var clientErrorText = document.getElementById('clientErrorText');
+
+            function showClientError(msg) {
+                if (!clientErrorBox || !clientErrorText) return;
+                if (msg) {
+                    clientErrorText.textContent = msg;
+                    clientErrorBox.hidden = false;
+                } else {
+                    clientErrorText.textContent = '';
+                    clientErrorBox.hidden = true;
+                }
+            }
+
+            function getCurrentAlgo() {
+                return family === 'mldsa' ? mldsaSelectedAlgo : 'Auto';
+            }
+
+            function renderDigestOptions(rule, resetDigest) {
+                var current = resetDigest ? rule.defaultDigest : digestSelect.value;
+                if (rule.digests.indexOf(current) === -1) {
+                    current = rule.defaultDigest;
+                }
+                digestSelect.innerHTML = '';
+                for (var i = 0; i < rule.digests.length; i++) {
+                    var val = rule.digests[i];
+                    var opt = document.createElement('option');
+                    opt.value = val;
+                    opt.textContent = DIGEST_LABELS[val] || val;
+                    digestSelect.appendChild(opt);
+                }
+                digestSelect.value = current;
+            }
+
+            function syncDigitalSignatureUI(resetToDefaultDigest) {
+                var algo = getCurrentAlgo();
+                var rule = ALGO_RULES[algo] || ALGO_RULES.Auto;
+                sigAlgorithmInput.value = algo;
+
+                var familyCards = document.querySelectorAll('#algoFamilyGrid .algo-card');
+                for (var i = 0; i < familyCards.length; i++) {
+                    familyCards[i].classList.toggle('selected', familyCards[i].getAttribute('data-family') === family);
+                }
+
+                var isMldsa = family === 'mldsa';
+                var isComposite = algo === 'MLDsa44EcdsaP256Sha256';
+                classicSettingsGrid.hidden = isMldsa;
+                mldsaSection.hidden = !isMldsa;
+
+                for (var mr = 0; mr < mldsaRadios.length; mr++) {
+                    var mrChecked = (isComposite && mldsaRadios[mr].value === 'MLDsa44EcdsaP256Sha256') || (!isComposite && mldsaRadios[mr].value === 'MLDsa65');
+                    mldsaRadios[mr].checked = mrChecked;
+                    if (mldsaRadios[mr].parentElement) {
+                        mldsaRadios[mr].parentElement.classList.toggle('selected', mrChecked);
+                    }
+                }
+
+                renderDigestOptions(rule, resetToDefaultDigest);
+
+                var sigTypeBtns = document.querySelectorAll('#sigTypeSeg button');
+                for (var s = 0; s < sigTypeBtns.length; s++) {
+                    sigTypeBtns[s].classList.toggle('active', sigTypeBtns[s].getAttribute('data-type') === sigTypeInput.value);
+                }
+
+                var isAuthor = sigTypeInput.value === 'Author';
+                if (isAuthor) {
+                    lockToggle.checked = false;
+                }
+                lockToggle.disabled = isAuthor;
+                lockToggleLabel.classList.toggle('disabled', isAuthor);
+                authorLockNote.hidden = !isAuthor;
+            }
+
+            var familyCards = document.querySelectorAll('#algoFamilyGrid .algo-card');
+            for (var i = 0; i < familyCards.length; i++) {
+                familyCards[i].addEventListener('click', function () {
+                    var nextFamily = this.getAttribute('data-family');
+                    if (family === nextFamily) return;
+                    family = nextFamily;
+                    showClientError('');
+                    syncDigitalSignatureUI(true);
+                });
+            }
+
+            for (var mrIdx = 0; mrIdx < mldsaRadios.length; mrIdx++) {
+                mldsaRadios[mrIdx].addEventListener('change', function () {
+                    if (this.checked) {
+                        mldsaSelectedAlgo = this.value;
+                        showClientError('');
+                        syncDigitalSignatureUI(true);
+                    }
+                });
+            }
+
+            var sigBtns = document.querySelectorAll('#sigTypeSeg button');
+            for (var t = 0; t < sigBtns.length; t++) {
+                sigBtns[t].addEventListener('click', function () {
+                    sigTypeInput.value = this.getAttribute('data-type');
+                    syncDigitalSignatureUI(false);
+                });
+            }
+
+            pdfInput.addEventListener('change', function () {
+                showClientError('');
+                if (this.files && this.files.length > 0) {
+                    pdfNameBox.textContent = this.files[0].name;
+                    pdfNameBox.classList.add('has-file');
+                } else {
+                    pdfNameBox.textContent = 'No file chosen';
+                    pdfNameBox.classList.remove('has-file');
+                }
+            });
+
+            certInput.addEventListener('change', function () {
+                showClientError('');
+                if (!this.files || this.files.length === 0) {
+                    certNameBox.textContent = 'Certificate';
+                    certNameBox.classList.remove('has-file');
+                    return;
+                }
+                pwdInput.value = '';
+                pwdInput.type = 'password';
+                pwdToggle.hidden = true;
+                certNameBox.textContent = this.files[0].name;
+                certNameBox.classList.add('has-file');
+            });
+
+            pwdInput.addEventListener('input', function () {
+                pwdToggle.hidden = !pwdInput.value;
+            });
+
+            pwdToggle.addEventListener('click', function () {
+                var showing = pwdInput.type === 'text';
+                pwdInput.type = showing ? 'password' : 'text';
+                this.textContent = showing ? 'Show' : 'Hide';
+            });
+
+            document.getElementById('resetBtn').addEventListener('click', function () {
+                family = 'classic';
+                mldsaSelectedAlgo = 'MLDsa65';
+                sigTypeInput.value = 'Standard';
+                cryptoSelect.value = 'CMS';
+                lockToggle.checked = false;
+                pwdInput.value = '';
+                pwdInput.type = 'password';
+                pwdToggle.hidden = true;
+                pwdToggle.textContent = 'Show';
+                document.getElementById('Reason').value = '';
+                document.getElementById('Contact').value = '';
+                document.getElementById('Location').value = '';
+                pdfInput.value = '';
+                certInput.value = '';
+                pdfNameBox.textContent = 'No file chosen';
+                pdfNameBox.classList.remove('has-file');
+                certNameBox.textContent = 'Certificate';
+                certNameBox.classList.remove('has-file');
+                showClientError('');
+                syncDigitalSignatureUI(true);
+            });
+
+            document.getElementById('digitalSign').addEventListener('submit', function (e) {
+                var hasCustomCert = family === 'classic' && certInput.files && certInput.files.length > 0;
+                if (hasCustomCert && !pwdInput.value) {
+                    e.preventDefault();
+                    showClientError('Please enter the password for the uploaded certificate.');
+                    pwdInput.focus();
+                    return false;
+                }
+                showClientError('');
+                return true;
+            });
+
+            syncDigitalSignatureUI(true);
+        })();
+
+        function appendHashToAction(form) {
+            try {
+                if (window && window.location && window.location.hash) {
+                    var hash = window.location.hash;
+                    if (form.action.indexOf(hash) === -1) {
+                        form.action = form.action + hash;
+                    }
+                }
+            } catch (e) {
+                // ignore hash errors
+            }
+            return true;
+        }
+    </script>
+}
+
+@section ActionDescription{
+    <div id="action-description" style="margin-top: 10px">
+        This sample demonstrates how to digitally sign the PDF document with classical PFX certificates or post-quantum ML-DSA signatures. It supports CMS and CAdES standards, approval and certification signatures, and locking the signature after signing.
+    </div>
+}
+@section Meta{
+    <meta name="description" content="This example demonstrates the Digital Signature in ASP.NET MVC PDF library. Explore here for more details." />
+}
+@section Description{
+    <div id="description" style="margin-top: 10px">
+        It is also possible to digitally sign with <a href="https://help.syncfusion.com/file-formats/pdf/working-with-digitalsignature#adding-a-timestamp-in-digital-signature">timestamp.</a>
+        More information about the digital signature and timestamp can be found in this documentation <a href="https://help.syncfusion.com/file-formats/pdf/working-with-digitalsignature">section.</a>
+    </div>
+}
+@section Title{
+    <title>ASP.NET MVC PDF library - Digital Signature Example - Syncfusion Demos </title>
+}
+@section Header{
+    <h1 class='sb-sample-text'>Example of Digital Signature in ASP.NET MVC PDF Library</h1>
+}
